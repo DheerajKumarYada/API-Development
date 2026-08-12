@@ -1,0 +1,94 @@
+{
+  "info": {
+    "name": "AI Lead Qualification API",
+    "description": "Endpoints for the LeadOnSpot AI Lead Qualification assignment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" },
+    { "key": "api_key", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "Qualify Lead - Hot",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{api_key}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/lead/qualify",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "lead", "qualify"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Priya Sharma\",\n  \"email\": \"priya.sharma@brightwave-tech.com\",\n  \"phone\": \"+91 98765 43210\",\n  \"company\": \"Brightwave Technologies\",\n  \"designation\": \"VP of Sales\",\n  \"industry\": \"SaaS\",\n  \"employees\": 220,\n  \"country\": \"India\",\n  \"source\": \"website\",\n  \"message\": \"We are evaluating CRM automation tools for our 40-person sales team. Budget is approved for this quarter, looking to onboard within 30 days.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Qualify Lead - Cold",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{api_key}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/lead/qualify",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "lead", "qualify"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alex K\",\n  \"email\": \"alexk123@mail.com\",\n  \"company\": \"N/A\",\n  \"source\": \"advertisement\",\n  \"message\": \"hi\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Qualify Lead - Minimal Fields",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "X-API-Key", "value": "{{api_key}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/lead/qualify",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "lead", "qualify"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"company\": \"Acme Inc\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Qualify Lead - Invalid Email (expect 422)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/lead/qualify",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "lead", "qualify"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test\",\n  \"email\": \"not-an-email\",\n  \"company\": \"Acme\"\n}"
+        }
+      }
+    }
+  ]
+}

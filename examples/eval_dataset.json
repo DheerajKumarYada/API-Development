@@ -1,0 +1,98 @@
+{
+  "description": "Small hand-labeled evaluation set used to sanity-check the prompt/model. expected_priority is a rough human judgment call, not ground truth - use it to catch obviously wrong outputs (e.g. a spam message scored HOT), not to grade to the exact score.",
+  "cases": [
+    {
+      "id": "hot_01",
+      "lead": {
+        "name": "Priya Sharma",
+        "email": "priya.sharma@brightwave-tech.com",
+        "phone": "+91 98765 43210",
+        "company": "Brightwave Technologies",
+        "designation": "VP of Sales",
+        "industry": "SaaS",
+        "employees": 220,
+        "country": "India",
+        "source": "website",
+        "message": "We're evaluating CRM automation tools for our 40-person sales team. Budget is approved for this quarter, looking to onboard within 30 days."
+      },
+      "expected_priority": "HOT",
+      "notes": "Senior title, approved budget, explicit timeline, mid-market company."
+    },
+    {
+      "id": "hot_02",
+      "lead": {
+        "name": "Daniel Okafor",
+        "email": "daniel@fintrust.io",
+        "company": "FinTrust",
+        "designation": "CTO",
+        "industry": "Fintech",
+        "employees": 85,
+        "country": "United States",
+        "source": "referral",
+        "message": "Referred by our investor. Need a fraud-detection API integrated before our Series B audit next month. Can we get on a call this week?"
+      },
+      "expected_priority": "HOT",
+      "notes": "C-level, urgent timeline, referral (higher trust), specific need."
+    },
+    {
+      "id": "warm_01",
+      "lead": {
+        "name": "Maria Gonzalez",
+        "email": "maria.g@retailplus.com",
+        "company": "RetailPlus",
+        "designation": "Marketing Manager",
+        "industry": "Retail",
+        "employees": 60,
+        "country": "Spain",
+        "source": "linkedin",
+        "message": "Interested in learning more about your platform's capabilities for inventory forecasting. Could you send some info?"
+      },
+      "expected_priority": "WARM",
+      "notes": "Interest expressed, mid-level title, no urgency/budget signal."
+    },
+    {
+      "id": "warm_02",
+      "lead": {
+        "name": "Tom Nguyen",
+        "email": "tom.nguyen@buildworks.com",
+        "company": "BuildWorks Construction",
+        "designation": "Operations Lead",
+        "industry": "Construction",
+        "employees": 15,
+        "country": "Australia",
+        "source": "event",
+        "message": "Met your team at the trade show. We might need something like this next year once we scale up."
+      },
+      "expected_priority": "WARM",
+      "notes": "Real interest but explicit long timeline ('next year')."
+    },
+    {
+      "id": "cold_01",
+      "lead": {
+        "name": "Alex K",
+        "email": "alexk123@mail.com",
+        "company": "N/A",
+        "source": "advertisement",
+        "message": "hi"
+      },
+      "expected_priority": "COLD",
+      "notes": "No real information, generic message, no company context."
+    },
+    {
+      "id": "cold_02",
+      "lead": {
+        "name": "Student Researcher",
+        "email": "student@university.edu",
+        "company": "University Research Project",
+        "designation": "Graduate Student",
+        "industry": "Education",
+        "employees": 1,
+        "country": "Canada",
+        "source": "organic_search",
+        "message": "I'm writing a thesis on AI SaaS tools and would like some information about your pricing model for academic comparison purposes, not looking to purchase."
+      },
+      "expected_priority": "COLD",
+      "notes": "Explicitly not a buyer; research/academic intent."
+    }
+  ]
+}
